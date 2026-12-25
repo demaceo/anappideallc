@@ -10,7 +10,7 @@ export default function YapPrivacy() {
         appLabel="The Yap App"
         docType="privacy"
         subtitle={`The Yap App — ${SITE.name}`}
-        dateLine="Effective Date: June 4, 2026 · Last Updated: June 17, 2026"
+        dateLine="Effective Date: June 4, 2026 · Last Updated: December 25, 2026"
       >
 
         <div className="intro-block">
@@ -111,6 +111,10 @@ export default function YapPrivacy() {
                 <td>Message content, typing indicators, presence, read receipts</td>
               </tr>
               <tr>
+                <td>Keep a cloud copy of your solo and in-person conversations</td>
+                <td>Message text, audio recordings, language selections</td>
+              </tr>
+              <tr>
                 <td>Enforce subscription plan limits</td>
                 <td>Daily translation and TTS counts, subscription tier</td>
               </tr>
@@ -160,10 +164,20 @@ export default function YapPrivacy() {
         </div>
         <p>Your data is stored in the following systems:</p>
         <ul className="legal-list">
-          <li><strong>Google Cloud Firestore</strong> — user accounts, remote conversations, contacts, preferences, subscription data, and presence. Data resides in the United States by default.</li>
-          <li><strong>Google Cloud Storage</strong> — audio recordings you make, synthesized speech files, and remote conversation audio clips.</li>
-          <li><strong>On-device storage (AsyncStorage)</strong> — local conversations, scan history, settings, and translation cache. This data never leaves your device unless you start a remote conversation.</li>
+          <li><strong>Google Cloud Firestore</strong> — user accounts, conversations (including your solo and in-person ones), contacts, preferences, subscription data, and presence. Data resides in the United States by default.</li>
+          <li><strong>Google Cloud Storage</strong> — audio recordings you make, synthesized speech files, and conversation audio clips.</li>
+          <li><strong>On-device storage (AsyncStorage)</strong> — your solo and in-person conversations, scan history, settings, and translation cache. Scan history and the translation cache stay on your device. Your conversations are also copied to the cloud, as described below, and your settings are synced to your account.</li>
         </ul>
+
+        <h3 className="legal-subsection">Cloud copies of your conversations</h3>
+        <p>
+          You need to sign in to use the App. While you are signed in, the App copies your solo and in-person conversations (original and translated text, languages, and audio) to Google Cloud under your account. This happens even though only one phone is involved, and it includes the conversations listed as &ldquo;On device&rdquo; in the App.
+        </p>
+        <div className="verdict-box note">
+          <p>
+            These copies are not private from us. Our administrator can open them, read the text, play the audio, and add notes that appear to you in the conversation. We do this for support, safety, and moderation. For remote conversations, our administrator tools can see who is in them and a preview of the latest message.
+          </p>
+        </div>
 
         {/* § 4 */}
         <div className="section-header">
@@ -309,17 +323,19 @@ export default function YapPrivacy() {
         </div>
         <ul className="legal-list">
           <li><strong>Account and profile data</strong> is retained for as long as your account is active.</li>
-          <li><strong>Local-only data</strong> (conversations created without a remote partner, scan history) remains on your device until you delete the App or clear its data.</li>
-          <li><strong>Remote conversations</strong> are retained until you or your conversation partner deletes them, or until your account is deleted.</li>
+          <li><strong>On your device:</strong> your scan history, and the copy of your conversations on your device, remain there until you delete them, delete the App, or clear its data.</li>
+          <li><strong>Cloud copies of solo and in-person conversations</strong> are kept until we delete them at your request. Deleting a conversation in the App removes it from your device, but does not currently remove the messages and audio already copied to the cloud.</li>
+          <li><strong>Remote conversations</strong> are kept until we delete them at your request. You can delete individual messages you sent. Deleting your account does not remove these conversations automatically.</li>
           <li><strong>Voice clones</strong> are deleted from our servers and from ElevenLabs when you delete them in the App or when your account is removed.</li>
           <li><strong>Support messages and reports</strong> are retained for as long as necessary to resolve the matter.</li>
         </ul>
         <div className="verdict-box contact">
           <p>
-            <strong>To delete your account,</strong> contact us at{' '}
-            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We will delete your Firestore
-            documents, Cloud Storage files, and Firebase Authentication record within 30 days.
-            Some anonymized, aggregated data may be retained in de-identified form.
+            <strong>To delete your account,</strong> you can use Delete Account in the App, or email us at{' '}
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+          </p>
+          <p>
+            Deleting in the App removes your sign-in, your account record, and your voice cloning data. It does not remove the cloud copies of your conversations. To have those removed too, email us from your account's email address before you delete the account, or ask us to delete the account for you. We will delete your Firestore documents, Cloud Storage files, and Firebase Authentication record within 30 days of your request. Some anonymized, aggregated data may be retained in de-identified form.
           </p>
         </div>
 
@@ -345,7 +361,7 @@ export default function YapPrivacy() {
         <p>We implement industry-standard measures to protect your information:</p>
         <ul className="legal-list">
           <li>All data in transit is encrypted with HTTPS/TLS</li>
-          <li>Firebase Security Rules restrict each user to accessing only their own data</li>
+          <li>Firebase Security Rules limit each user to their own data and the conversations they take part in. Our administrator account can also read data, as described in Section 3</li>
           <li>AI provider API keys are stored exclusively as Firebase Cloud Functions secrets — they are never embedded in the App</li>
           <li>Real-time streaming sessions use short-lived tokens minted by our server that expire within minutes</li>
           <li>All privileged administrative actions are recorded in a tamper-evident audit log</li>
