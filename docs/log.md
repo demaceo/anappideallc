@@ -34,3 +34,5 @@ Append-only. Newest entries at the bottom.
   "Known, pre-existing" note in [[contact-form-ui]] and corrected its `vite preview` note.
 
 - 2026-11-11: added [[adding-a-page]] (prerender-list trap, hit while adding /privacy).
+
+- 2026-12-25: added [[yap-legal-pages]] while correcting The Yap App privacy policy.
