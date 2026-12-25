@@ -85,6 +85,7 @@ export default function YapPrivacy() {
         <ul className="legal-list">
           <li><strong>Support messages</strong> — subject line, message body, and email address you provide when contacting support</li>
           <li><strong>User reports</strong> — if you report another user, we record your user ID, the reported user's ID, the reason selected, any additional details you provide, and the relevant message ID if applicable</li>
+          <li><strong>Translation reports</strong> — if you use Report translation and submit a correction, we store the original text, the translation, your correction, the two languages, your user ID, and identifiers for the message and, for remote conversations, the conversation. Our administrator can read these reports</li>
         </ul>
 
         {/* § 2 */}
